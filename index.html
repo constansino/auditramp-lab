@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuditRamp Lab</title>
+    <meta
+      name="description"
+      content="Turn a free website teardown request into a paid audit with pricing, delivery scope, and a client-ready note."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <section class="hero-copy panel">
+          <p class="kicker">Paid teardown engine</p>
+          <h1>AuditRamp Lab</h1>
+          <p class="lede">
+            Convert “can you quickly review my site?” into a paid audit with a
+            sharp turnaround, defined artifact list, and a clean next-step
+            offer.
+          </p>
+        </section>
+
+        <aside class="wallet-panel panel">
+          <p class="kicker">Wallet for approved audits</p>
+          <p class="wallet">0xB3e9568A9cbB624403743340358c85CCce130893</p>
+          <p class="wallet-note">
+            Use this in your invoice footer or payment instructions once the
+            client approves the audit package.
+          </p>
+        </aside>
+      </header>
+
+      <main class="workspace">
+        <section class="panel input-panel">
+          <div class="section-head">
+            <p class="kicker">Audit setup</p>
+            <h2>Price the teardown request</h2>
+          </div>
+
+          <form id="audit-form">
+            <label>
+              <span>Client or brand</span>
+              <input id="clientName" type="text" maxlength="80" placeholder="North Peak Dental" />
+            </label>
+
+            <label>
+              <span>What they want reviewed</span>
+              <textarea
+                id="auditFocus"
+                rows="4"
+                maxlength="320"
+                placeholder="Homepage conversion path, mobile friction, offer clarity, and missed lead-capture opportunities."
+              ></textarea>
+            </label>
+
+            <div class="grid two-up">
+              <label>
+                <span>Potential project value (USD)</span>
+                <input id="projectValue" type="number" min="0" step="100" value="7500" />
+              </label>
+
+              <label>
+                <span>Estimated audit hours</span>
+                <input id="auditHours" type="number" min="1" step="1" value="6" />
+              </label>
+            </div>
+
+            <div class="grid three-up">
+              <label>
+                <span>Audit depth</span>
+                <select id="auditDepth">
+                  <option value="1">Quick teardown</option>
+                  <option value="1.18">Detailed audit</option>
+                  <option value="1.34">Deep conversion review</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Channel surface</span>
+                <select id="surface">
+                  <option value="1">Single page or path</option>
+                  <option value="1.14">Full website</option>
+                  <option value="1.28">Site plus funnel assets</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Deadline pressure</span>
+                <select id="urgency">
+                  <option value="1">Normal turnaround</option>
+                  <option value="1.16">This week</option>
+                  <option value="1.32">Rush in 48 hours</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="option-box">
+              <legend>Protective add-ons</legend>
+              <label class="check">
+                <input id="includeLoom" type="checkbox" checked />
+                <span>Include a recorded walkthrough</span>
+              </label>
+              <label class="check">
+                <input id="includeBenchmarks" type="checkbox" checked />
+                <span>Include competitor or benchmark references</span>
+              </label>
+              <label class="check">
+                <input id="includeRoadmap" type="checkbox" />
+                <span>Include a paid implementation roadmap</span>
+              </label>
+            </fieldset>
+
+            <button class="primary-button" type="submit">Build paid audit offer</button>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <p class="kicker">Commercial output</p>
+            <h2>Fee, delivery pack, and client note</h2>
+          </div>
+
+          <div class="stats">
+            <article class="stat-card">
+              <p class="stat-label">Audit fee</p>
+              <p class="stat-value" id="feeValue">$0</p>
+              <p class="stat-note" id="feeNote">Anchored to hours, depth, and surface area.</p>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-label">Turnaround</p>
+              <p class="stat-value" id="turnaroundValue">3 business days</p>
+              <p class="stat-note" id="turnaroundNote">Protect delivery timing with a fixed review window.</p>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-label">Upsell path</p>
+              <p class="stat-value" id="upsellValue">Fix sprint</p>
+              <p class="stat-note" id="upsellNote">Attach a follow-on offer before the readout call.</p>
+            </article>
+          </div>
+
+          <div class="insight-grid">
+            <article class="list-card">
+              <h3>Delivery pack</h3>
+              <ul id="deliverableList"></ul>
+            </article>
+
+            <article class="list-card">
+              <h3>Boundary clauses</h3>
+              <ul id="clauseList"></ul>
+            </article>
+          </div>
+
+          <article class="summary-card">
+            <div class="summary-head">
+              <div>
+                <p class="kicker">Copy block</p>
+                <h3>Client-ready audit note</h3>
+              </div>
+              <button class="ghost-button" id="copyButton" type="button">Copy note</button>
+            </div>
+            <textarea id="summaryOutput" rows="12" readonly></textarea>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
